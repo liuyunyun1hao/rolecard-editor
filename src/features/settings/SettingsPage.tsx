@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { AboutPanel } from '@/features/about/AboutPanel'
 import { AiSettingsPanel } from '@/features/ai/AiSettingsPanel'
+import { CloudBackupPanel } from '@/features/settings/CloudBackupPanel'
 import { downloadBlob, pickFiles } from '@/lib/files'
 import { formatBytes, formatTime } from '@/lib/format'
 import { useSettings } from '@/lib/settings'
@@ -86,6 +87,13 @@ export default function SettingsPage() {
         <p className="text-xs text-muted-foreground">
           上次备份：{settings.lastBackupAt ? formatTime(settings.lastBackupAt) : '从未备份'}。备份是一个 zip，里面有全部卡片、头像和世界书。
         </p>
+      </Panel>
+
+      <Panel
+        title="云端备份"
+        description="把整库 zip 传到自己的 GitHub 仓库，换设备或清了浏览器数据都能拉回来。"
+      >
+        <CloudBackupPanel />
       </Panel>
 
       <Panel title="本地存储">

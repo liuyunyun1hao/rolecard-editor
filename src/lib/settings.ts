@@ -29,6 +29,16 @@ interface SettingsState {
   libraryGroupFamilies: boolean
   /** 上次提醒备份的时间 */
   lastBackupAt: number | null
+  /** 云端备份用的 GitHub 仓库（owner/repo） */
+  cloudRepo: string
+  /** 云端备份推到哪个分支 */
+  cloudBranch: string
+  /** 云端备份放在仓库里的哪个目录 */
+  cloudDir: string
+  /** 云端备份用的 GitHub token，只存在本机 */
+  cloudToken: string
+  /** 上次成功上传云端备份的时间 */
+  lastCloudBackupAt: number | null
   /** 自己保存的描述模板 */
   customTemplates: CustomTemplate[]
   /** 编辑页侧栏是否打开 */
@@ -56,6 +66,11 @@ export const useSettings = create<SettingsState>()(
       libraryView: 'grid',
       libraryGroupFamilies: false,
       lastBackupAt: null,
+      cloudRepo: '',
+      cloudBranch: 'main',
+      cloudDir: 'backups',
+      cloudToken: '',
+      lastCloudBackupAt: null,
       customTemplates: [],
       renderPanelOpen: false,
       sidePanelTab: 'render',
